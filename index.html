@@ -213,28 +213,51 @@
 
   .plaques-wrapper {
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
   }
+
+  .plaques-wrapper::-webkit-scrollbar { display: none; }
 
   .plaques-track {
     display: flex;
-    gap: 32px;
-    padding: 12px;
+    gap: 150px;
     width: max-content;
-
-  }
-
-  .plaque {
-    scroll-snap-align: center;
+    animation: scrollPlaques 25s linear infinite;
   }
 
   .plaque img {
-    display: block;
     width: auto;
-    height: clamp(220px, 38vw, 480px);
+    height: 480px;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(15,23,42,0.18);
     cursor: pointer;
+    transition: transform .3s ease;
+  }
+
+  .plaque:hover img { transform: scale(1.15); }
+
+  .plaques-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15,23,42,0.9);
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 5;
+    opacity: 1;
+  }
+
+  .plaques-arrow.left { left: 0; }
+  .plaques-arrow.right { right: 0; }
+
+  @keyframes scrollPlaques {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   .plaque-modal {
@@ -265,34 +288,10 @@
     object-fit: contain;
   }
 
-  .plaques-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(15,23,42,0.9);
-    color: #fff;
-    font-size: 26px;
-    cursor: pointer;
-    z-index: 5;
-    opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .plaques-track { animation: none; }
+    .plaques-wrapper { scroll-behavior: auto; }
   }
-
-  .plaques-motion {
-    display: block;
-    margin: 12px auto 0;
-    padding: 4px 12px;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .plaques-motion[hidden] { display: none; }
-
-  .plaques-arrow.left { left: 0; }
-  .plaques-arrow.right { right: 0; }
 
   /* ---------- MOBILE ---------- */
   @media (max-width: 768px) {
@@ -311,8 +310,8 @@
         url("images/hero-small.webp");
     }
 
-    .plaques-container { padding-inline: 58px; }
-    .plaques-arrow { width: 42px; height: 42px; }
+    .plaque img { height: 240px; }
+    .plaques-track { animation: none; gap: 60px; }
     .plaques-arrow.left { left: 10px; }
     .plaques-arrow.right { right: 10px; }
   }
@@ -432,7 +431,6 @@
       </div>
     </div>
   </div>
-  <button class="plaques-motion" type="button" aria-controls="plaquesWrapper" hidden>Pause scrolling</button>
 </section>
 
 <dialog class="plaque-modal" aria-label="Full-size sponsor plaque">
@@ -448,56 +446,46 @@
   const fullPlaque = modal.querySelector("img");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const motionButton = document.querySelector(".plaques-motion");
-  let autoScrollPaused = false;
-  let archiveVisible = false;
+  const track = archive.querySelector(".plaques-track");
+  let scrollTimeout;
 
-  function updateMotionButton() {
-    motionButton.hidden = reducedMotion.matches;
-    motionButton.textContent = autoScrollPaused ? "Resume scrolling" : "Pause scrolling";
+  // Repeat the thumbnails for the original looping animation.
+  for (const plaque of [...track.children]) {
+    const copy = plaque.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.tabIndex = -1;
+    track.append(copy);
   }
 
-  motionButton.addEventListener("click", () => {
-    autoScrollPaused = !autoScrollPaused;
-    updateMotionButton();
+  function pauseAnimation() {
+    track.style.animationPlayState = "paused";
+  }
+
+  function resumeAnimation() {
+    track.style.animationPlayState = "running";
+  }
+
+  function pauseWhileScrolling() {
+    pauseAnimation();
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(resumeAnimation, 2000);
+  }
+
+  archive.addEventListener("scroll", pauseWhileScrolling);
+  archive.addEventListener("mouseenter", pauseAnimation);
+  archive.addEventListener("mouseleave", () => {
+    clearTimeout(scrollTimeout);
+    resumeAnimation();
   });
-  reducedMotion.addEventListener("change", updateMotionButton);
-  updateMotionButton();
-
-  const archiveObserver = new IntersectionObserver(([entry]) => {
-    archiveVisible = entry.isIntersecting;
-  });
-  archiveObserver.observe(archive);
-
-  window.setInterval(() => {
-    if (!archiveVisible || document.hidden || autoScrollPaused || reducedMotion.matches ||
-        modal.open || archive.parentElement.matches(":hover, :focus-within")) return;
-
-    const atEnd = archive.scrollLeft + archive.clientWidth >= archive.scrollWidth - 2;
-    const archiveBounds = archive.getBoundingClientRect();
-    const nextPlaque = [...archive.querySelectorAll(".plaque")].find(plaque => {
-      const bounds = plaque.getBoundingClientRect();
-      return (bounds.left + bounds.right) / 2 > (archiveBounds.left + archiveBounds.right) / 2 + 16;
-    });
-
-    if (atEnd || !nextPlaque) {
-      archive.scrollTo({ left: 0, behavior: "smooth" });
-    } else {
-      const bounds = nextPlaque.getBoundingClientRect();
-      archive.scrollBy({
-        left: (bounds.left + bounds.right - archiveBounds.left - archiveBounds.right) / 2,
-        behavior: "smooth"
-      });
-    }
-  }, 2600);
 
   for (const arrow of document.querySelectorAll(".plaques-arrow")) {
     const direction = arrow.classList.contains("left") ? -1 : 1;
     arrow.hidden = false;
     arrow.addEventListener("click", () => {
+      pauseWhileScrolling();
       archive.scrollBy({
-        left: direction * archive.clientWidth,
-        behavior: reducedMotion.matches ? "instant" : "smooth"
+        left: direction * 420,
+        behavior: reducedMotion.matches ? "auto" : "smooth"
       });
     });
   }
