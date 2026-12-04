@@ -406,8 +406,28 @@
     .plaques-section { padding-block: 40px; }
     .plaques-title { margin: 0 20px 24px; }
 
-    .plaque img { height: 240px; }
-    .plaques-track { animation: none; gap: 60px; }
+    .plaques-wrapper { scroll-snap-type: x mandatory; }
+
+    .plaques-track {
+      width: 100%;
+      gap: 0;
+      animation: none;
+    }
+
+    .plaque {
+      flex: 0 0 100%;
+      min-width: 0;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: center;
+    }
+
+    .plaque img {
+      display: block;
+      height: 240px;
+      max-width: 100%;
+      object-fit: contain;
+    }
     .plaques-arrow.left { left: 10px; }
     .plaques-arrow.right { right: 10px; }
   }
@@ -540,6 +560,7 @@
   const archive = document.getElementById("plaquesWrapper");
   const modal = document.querySelector(".plaque-modal");
   const fullPlaque = modal.querySelector("img");
+  const mobileLayout = window.matchMedia("(max-width: 768px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const track = archive.querySelector(".plaques-track");
@@ -579,10 +600,14 @@
     arrow.hidden = false;
     arrow.addEventListener("click", () => {
       pauseWhileScrolling();
-      archive.scrollBy({
-        left: direction * 420,
-        behavior: reducedMotion.matches ? "auto" : "smooth"
-      });
+      const behavior = reducedMotion.matches ? "auto" : "smooth";
+      if (mobileLayout.matches) {
+        const pageWidth = archive.clientWidth;
+        const currentPage = Math.round(archive.scrollLeft / pageWidth);
+        archive.scrollTo({ left: (currentPage + direction) * pageWidth, behavior });
+      } else {
+        archive.scrollBy({ left: direction * 420, behavior });
+      }
     });
   }
 
