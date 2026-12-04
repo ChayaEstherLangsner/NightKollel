@@ -281,6 +281,16 @@
     opacity: 1;
   }
 
+  .plaques-motion {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .plaques-motion[hidden] { display: none; }
+
   .plaques-arrow.left { left: 0; }
   .plaques-arrow.right { right: 0; }
 
@@ -379,8 +389,8 @@
     </div>
 
     <div class="video-grid">
-      <video controls playsinline preload="none"><source src="video1.mp4" type="video/mp4" /></video>
-      <video controls playsinline preload="none"><source src="video2.mp4" type="video/mp4" /></video>
+      <video controls playsinline preload="none" poster="images/video1.webp"><source src="video1.mp4" type="video/mp4" /></video>
+      <video controls playsinline preload="none" poster="images/video2.webp"><source src="video2.mp4" type="video/mp4" /></video>
     </div>
 
     <a href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh" class="btn">Support Our Lomdim</a>
@@ -422,6 +432,7 @@
       </div>
     </div>
   </div>
+  <button class="plaques-motion" type="button" aria-controls="plaquesWrapper" hidden>Pause scrolling</button>
 </section>
 
 <dialog class="plaque-modal" aria-label="Full-size sponsor plaque">
@@ -436,6 +447,49 @@
   const modal = document.querySelector(".plaque-modal");
   const fullPlaque = modal.querySelector("img");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const motionButton = document.querySelector(".plaques-motion");
+  let autoScrollPaused = false;
+  let archiveVisible = false;
+
+  function updateMotionButton() {
+    motionButton.hidden = reducedMotion.matches;
+    motionButton.textContent = autoScrollPaused ? "Resume scrolling" : "Pause scrolling";
+  }
+
+  motionButton.addEventListener("click", () => {
+    autoScrollPaused = !autoScrollPaused;
+    updateMotionButton();
+  });
+  reducedMotion.addEventListener("change", updateMotionButton);
+  updateMotionButton();
+
+  const archiveObserver = new IntersectionObserver(([entry]) => {
+    archiveVisible = entry.isIntersecting;
+  });
+  archiveObserver.observe(archive);
+
+  window.setInterval(() => {
+    if (!archiveVisible || document.hidden || autoScrollPaused || reducedMotion.matches ||
+        modal.open || archive.parentElement.matches(":hover, :focus-within")) return;
+
+    const atEnd = archive.scrollLeft + archive.clientWidth >= archive.scrollWidth - 2;
+    const archiveBounds = archive.getBoundingClientRect();
+    const nextPlaque = [...archive.querySelectorAll(".plaque")].find(plaque => {
+      const bounds = plaque.getBoundingClientRect();
+      return (bounds.left + bounds.right) / 2 > (archiveBounds.left + archiveBounds.right) / 2 + 16;
+    });
+
+    if (atEnd || !nextPlaque) {
+      archive.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      const bounds = nextPlaque.getBoundingClientRect();
+      archive.scrollBy({
+        left: (bounds.left + bounds.right - archiveBounds.left - archiveBounds.right) / 2,
+        behavior: "smooth"
+      });
+    }
+  }, 2600);
 
   for (const arrow of document.querySelectorAll(".plaques-arrow")) {
     const direction = arrow.classList.contains("left") ? -1 : 1;
