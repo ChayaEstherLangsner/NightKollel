@@ -209,6 +209,8 @@
   }
 
   /* ---------- MEDIA SECTION ---------- */
+  .media-section { padding-block: 40px; }
+
   .photo-grid,
   .video-grid {
     display: grid;
@@ -335,19 +337,74 @@
 
   /* ---------- MOBILE ---------- */
   @media (max-width: 768px) {
-    .tier-grid { gap: 20px; }
-    .tier-card { padding: 24px 12px; }
+    .header {
+      min-height: 52vh;
+      min-height: 52svh;
+      padding: 28px 20px 36px;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)),
+        url("images/hero-small.webp");
+    }
+
+    .header-inner {
+      width: min(100%, 420px);
+      gap: 12px;
+    }
+
+    .logo-container img { display: block; }
+
+    a.btn {
+      max-width: 100%;
+      padding: 14px 28px;
+      letter-spacing: 0.08em;
+    }
+
+    .program { padding-block: 38px; }
+    .program h2 { font-size: clamp(1.75rem, 6vw, 2.25rem); }
+    .program-mission { margin-top: 24px; padding-top: 24px; }
+
+    .zechut-section {
+      margin: 0 16px 36px;
+      padding: 32px 14px;
+    }
+
+    .zechut-title {
+      margin-bottom: 24px;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .tier-grid { gap: 12px; }
+    .tier-card { padding: 18px 10px; }
     .tier-amount { font-size: clamp(1.5rem, 5vw, 2rem); }
+    .tier-label { font-size: 0.9375rem; line-height: 1.4; }
+
+    .section-title,
+    .plaques-title {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .media-section .section-title { margin-bottom: 20px; }
 
     .photo-grid,
     .video-grid {
       grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .header {
-      background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)),
-        url("images/hero-small.webp");
+    .photo-grid img,
+    .video-grid video {
+      display: block;
+      height: auto;
     }
+
+    .photo-grid img { aspect-ratio: 4 / 3; }
+    .video-grid video { aspect-ratio: 16 / 9; }
+
+    .plaques-section { padding-block: 40px; }
+    .plaques-title { margin: 0 20px 24px; }
 
     .plaque img { height: 240px; }
     .plaques-track { animation: none; gap: 60px; }
@@ -417,7 +474,7 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:40px; padding-bottom:40px;">
+<section class="section media-section">
   <div class="inner">
     <h2 class="section-title">A Glimpse into the Night Kollel</h2>
 
