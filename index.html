@@ -37,7 +37,7 @@
         rgba(15, 23, 42, 0.65),
         rgba(15, 23, 42, 0.65)
       ),
-      url("hero.jpg");
+      url("images/hero.webp");
     background-size: cover;
     background-position: center;
     min-height: 70vh;
@@ -190,7 +190,7 @@
     background: #000;
   }
 
-  /* ---------- PLAQUES (UNCHANGED) ---------- */
+  /* ---------- PLAQUE ARCHIVE ---------- */
   .plaques-section {
     background: #fff;
     padding: 70px 0;
@@ -213,27 +213,57 @@
 
   .plaques-wrapper {
     overflow-x: auto;
-    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
   }
-
-  .plaques-wrapper::-webkit-scrollbar { display: none; }
 
   .plaques-track {
     display: flex;
-    gap: 150px;
+    gap: 32px;
+    padding: 12px;
     width: max-content;
-    animation: scrollPlaques 25s linear infinite;
+
+  }
+
+  .plaque {
+    scroll-snap-align: center;
   }
 
   .plaque img {
-    height: 480px;
+    display: block;
+    width: auto;
+    height: clamp(220px, 38vw, 480px);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(15,23,42,0.18);
     cursor: pointer;
-    transition: transform .3s ease;
   }
 
-  .plaque:hover img { transform: scale(1.15); }
+  .plaque-modal {
+    margin: auto;
+    padding: 12px;
+    max-width: min(94vw, 1200px);
+    max-height: 94vh;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .plaque-modal::backdrop { background: rgba(2, 6, 23, 0.85); }
+
+  .plaque-modal button {
+    display: block;
+    margin: 0 0 8px auto;
+    padding: 6px 14px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .plaque-modal img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: auto;
+    object-fit: contain;
+  }
 
   .plaques-arrow {
     position: absolute;
@@ -254,11 +284,6 @@
   .plaques-arrow.left { left: 0; }
   .plaques-arrow.right { right: 0; }
 
-  @keyframes scrollPlaques {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
   /* ---------- MOBILE ---------- */
   @media (max-width: 768px) {
     .tier-grid {
@@ -271,8 +296,13 @@
       grid-template-columns: 1fr;
     }
 
-    .plaque img { height: 240px; }
-    .plaques-track { animation: none; gap: 60px; }
+    .header {
+      background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)),
+        url("images/hero-small.webp");
+    }
+
+    .plaques-container { padding-inline: 58px; }
+    .plaques-arrow { width: 42px; height: 42px; }
     .plaques-arrow.left { left: 10px; }
     .plaques-arrow.right { right: 10px; }
   }
@@ -286,7 +316,7 @@
     <div class="logo-container">
       <img src="night seder logo.png" alt="Night Kollel Logo" />
     </div>
-    <a href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh" class="btn">
+    <a href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh" class="btn">
       Become A Partner
     </a>
   </div>
@@ -307,29 +337,30 @@
 <section class="zechut-section">
   <h2 class="zechut-title">GET A ZECHUT</h2>
 
+  <!-- Edit sponsorship amounts and labels here. -->
   <div class="tier-grid">
-    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh">
+    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh">
       <div class="tier-card">
         <div class="tier-amount">$101</div>
         <div class="tier-label">One hour of learning</div>
       </div>
     </a>
 
-    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh">
+    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh">
       <div class="tier-card">
         <div class="tier-amount">$252</div>
         <div class="tier-label">Torah Partner</div>
       </div>
     </a>
 
-    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh">
+    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh">
       <div class="tier-card">
         <div class="tier-amount">$501</div>
         <div class="tier-label">One Avreich</div>
       </div>
     </a>
 
-    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh">
+    <a class="tier-card-link" href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh">
       <div class="tier-card">
         <div class="tier-amount">$1,000</div>
         <div class="tier-label">One night of learning</div>
@@ -343,16 +374,16 @@
     <h2 class="section-title">A Glimpse into the Night Kollel</h2>
 
     <div class="photo-grid">
-      <img src="IMG_4798.jpg" alt="Photo 1" />
-      <img src="IMG_4818.jpg" alt="Photo 2" />
+      <img src="images/IMG_4798.webp" loading="lazy" decoding="async" alt="Photo 1" />
+      <img src="images/IMG_4818.webp" loading="lazy" decoding="async" alt="Photo 2" />
     </div>
 
     <div class="video-grid">
-      <video controls><source src="video1.mp4" /></video>
-      <video controls><source src="video2.mp4" /></video>
+      <video controls playsinline preload="none"><source src="video1.mp4" type="video/mp4" /></video>
+      <video controls playsinline preload="none"><source src="video2.mp4" type="video/mp4" /></video>
     </div>
 
-    <a href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&xCommand=cc%3Asale&xCustom03=Safdieh" class="btn">Support Our Lomdim</a>
+    <a href="https://secure.cardknox.com/khalbneitorah?AmountLocked=0&amp;xCommand=cc%3Asale&amp;xCustom03=Safdieh" class="btn">Support Our Lomdim</a>
   </div>
 </section>
 
@@ -362,70 +393,74 @@
   </h2>
 
   <div class="plaques-container">
-    <button class="plaques-arrow left" onclick="scrollPlaques(-1)">‹</button>
-    <button class="plaques-arrow right" onclick="scrollPlaques(1)">›</button>
+    <button class="plaques-arrow left" type="button" aria-label="Scroll plaques left" aria-controls="plaquesWrapper" hidden>‹</button>
+    <button class="plaques-arrow right" type="button" aria-label="Scroll plaques right" aria-controls="plaquesWrapper" hidden>›</button>
 
     <div class="plaques-wrapper" id="plaquesWrapper">
-      <div class="plaques-track" id="plaquesTrack">
-        <a class="plaque" onclick="openPlaque('ns2022.jpg')"><img src="ns2022.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns2023.jpg')"><img src="ns2023.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns2024.jpg')"><img src="ns2024.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('2ns2024.jpg')"><img src="2ns2024.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns.jpg')"><img src="ns.jpg" /></a>
-
-        <!-- duplicate for seamless loop -->
-        <a class="plaque" onclick="openPlaque('ns2022.jpg')"><img src="ns2022.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns2023.jpg')"><img src="ns2023.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns2024.jpg')"><img src="ns2024.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('2ns2024.jpg')"><img src="2ns2024.jpg" /></a>
-        <a class="plaque" onclick="openPlaque('ns.jpg')"><img src="ns.jpg" /></a>
+      <!-- Add each plaque once, with a thumbnail and a link to its full-size image. -->
+      <div class="plaques-track">
+        <a class="plaque" href="ns2022.jpg">
+          <img src="images/ns2022.webp" alt="2022 sponsor plaque" width="371" height="480"
+            loading="lazy" decoding="async" />
+        </a>
+        <a class="plaque" href="ns2023.jpg">
+          <img src="images/ns2023.webp" alt="2023 sponsor plaque" width="371" height="480"
+            loading="lazy" decoding="async" />
+        </a>
+        <a class="plaque" href="ns2024.jpg">
+          <img src="images/ns2024.webp" alt="2024 sponsor plaque" width="371" height="480"
+            loading="lazy" decoding="async" />
+        </a>
+        <a class="plaque" href="2ns2024.jpg">
+          <img src="images/2ns2024.webp" alt="Additional 2024 sponsor plaque" width="371" height="480"
+            loading="lazy" decoding="async" />
+        </a>
+        <a class="plaque" href="ns.jpg">
+          <img src="images/ns.webp" alt="Sponsor plaque" width="371" height="480"
+            loading="lazy" decoding="async" />
+        </a>
       </div>
     </div>
   </div>
 </section>
 
+<dialog class="plaque-modal" aria-label="Full-size sponsor plaque">
+  <form method="dialog">
+    <button type="submit">Close</button>
+  </form>
+  <img alt="" />
+</dialog>
+
 <script>
-const wrapper = document.getElementById("plaquesWrapper");
-const track = document.getElementById("plaquesTrack");
-let scrollTimeout;
+  const archive = document.getElementById("plaquesWrapper");
+  const modal = document.querySelector(".plaque-modal");
+  const fullPlaque = modal.querySelector("img");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function pauseAnimation() {
-  track.style.animationPlayState = "paused";
-}
+  for (const arrow of document.querySelectorAll(".plaques-arrow")) {
+    const direction = arrow.classList.contains("left") ? -1 : 1;
+    arrow.hidden = false;
+    arrow.addEventListener("click", () => {
+      archive.scrollBy({
+        left: direction * archive.clientWidth,
+        behavior: reducedMotion.matches ? "instant" : "smooth"
+      });
+    });
+  }
 
-function resumeAnimation() {
-  track.style.animationPlayState = "running";
-}
+  for (const link of archive.querySelectorAll(".plaque")) {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          typeof modal.showModal !== "function") return;
 
-function scrollPlaques(dir) {
-  pauseAnimation();
-  wrapper.scrollBy({ left: dir * 420, behavior: "smooth" });
-  if (scrollTimeout) clearTimeout(scrollTimeout);
-  scrollTimeout = setTimeout(resumeAnimation, 2000);
-}
+      event.preventDefault();
+      fullPlaque.alt = link.querySelector("img").alt;
+      fullPlaque.src = link.href;
+      modal.showModal();
+    });
+  }
 
-wrapper.addEventListener("scroll", () => {
-  pauseAnimation();
-  if (scrollTimeout) clearTimeout(scrollTimeout);
-  scrollTimeout = setTimeout(resumeAnimation, 2000);
-});
-
-wrapper.addEventListener("mouseenter", pauseAnimation);
-wrapper.addEventListener("mouseleave", () => {
-  if (scrollTimeout) clearTimeout(scrollTimeout);
-  resumeAnimation();
-});
-
-function openPlaque(src) {
-  const modal = document.getElementById("plaqueModal");
-  const img = document.getElementById("plaqueModalImg");
-  img.src = src;
-  modal.classList.add("active");
-}
-
-function closePlaque() {
-  document.getElementById("plaqueModal").classList.remove("active");
-}
+  modal.addEventListener("close", () => fullPlaque.removeAttribute("src"));
 </script>
 
 </body>
